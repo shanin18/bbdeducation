@@ -1,0 +1,84 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+
+@theme {
+  --font-sans: "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --color-navy: #0e1626;
+  --color-navy-2: #171f2e;
+  --color-navy-line: #262d3c;
+  --color-brand: #f28a2e;
+  --color-brand-hover: #ff9a42;
+  --color-brand-ink: #b5500b;
+  --color-brand-tint: #fdeedd;
+  --color-brand-line: #f7cfa8;
+  --color-body: #4a5263;
+  --color-muted: #6a7282;
+  --color-grey: #f5f6f8;
+  --color-line: #e6e8ec;
+  --color-soft: #c4cada;
+
+  --ease-soft: cubic-bezier(0.22, 0.8, 0.3, 1);
+
+  /* header and menu switch to the mobile layout below this width */
+  --breakpoint-nav: 52rem;
+
+  --animate-up: up 0.8s var(--ease-soft) both;
+  --animate-zoom: zoom 14s ease-out both;
+
+  @keyframes up {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes zoom {
+    from { transform: scale(1.07); }
+    to { transform: scale(1); }
+  }
+}
+
+@utility gutter {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+@utility eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brand-ink);
+  &::before {
+    content: "";
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--color-brand);
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background: #fff;
+    color: var(--color-navy);
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  h1, h2, h3 { text-wrap: balance; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-brand); outline-offset: 2px; border-radius: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
